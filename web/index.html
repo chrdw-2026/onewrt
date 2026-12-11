@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenWrt 软件源介绍</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --text: #1f2328;
+    --muted: #656d76;
+    --border: #d8dee4;
+    --accent: #0b6bcb;
+    --accent-soft: #e8f2ff;
+    --shadow: 0 1px 3px rgba(27, 31, 36, .08);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.8 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+
+  .topbar {
+    background: linear-gradient(120deg, #14324f, #0d2438);
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .18);
+  }
+  .topbar .logo {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: #0b6bcb;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 15px;
+  }
+  .topbar strong { font-size: 15px; letter-spacing: .3px; }
+  .topbar .tag {
+    margin-left: auto;
+    font: 12px var(--mono);
+    color: #b9d4ef;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 999px;
+    padding: 2px 10px;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 36px 20px 56px; }
+
+  .hero h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -.5px; }
+  .hero p { margin: 0; color: var(--muted); font-size: 15px; }
+  .hero .url { font-family: var(--mono); color: var(--accent); font-size: 13px; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-top: 22px;
+    padding: 20px 22px;
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 17px; }
+  .panel p { margin: 0 0 10px; color: #424a53; }
+  .panel p:last-child { margin-bottom: 0; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .fact { padding: 16px 18px; }
+  .fact .k { color: var(--muted); font-size: 12px; }
+  .fact .v { margin-top: 2px; font-weight: 700; font-size: 15px; word-break: break-all; }
+  .fact .v.mono { font-family: var(--mono); font-size: 13px; }
+
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .step { position: relative; padding: 18px 18px 18px 52px; }
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute; left: 18px; top: 18px;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    font: 700 13px/24px var(--mono); text-align: center;
+  }
+  .step b { display: block; margin-bottom: 4px; font-size: 14px; }
+  .step span { color: var(--muted); font-size: 13px; }
+
+  pre {
+    margin: 0; padding: 16px;
+    background: #0d1117; color: #d6e3f0;
+    border-radius: 8px; overflow-x: auto;
+    font: 12.5px/1.8 var(--mono);
+  }
+  pre .cm { color: #7d8b99; }
+
+  ul { margin: 0; padding-left: 20px; color: #424a53; }
+  li { margin-bottom: 6px; }
+  li:last-child { margin-bottom: 0; }
+
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+
+  @media (max-width: 720px) {
+    .facts, .steps { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">OW</div>
+  <strong>OpenWrt 软件源</strong>
+  <span class="tag">apk feed / arm_cortex-a5_neon-vfpv4</span>
+</div>
+
+<div class="container">
+  <div class="hero">
+    <h1>软件源介绍</h1>
+    <p>面向 arm_cortex-a5_neon-vfpv4 设备的 OpenWrt 25.12 软件包仓库</p>
+    <p class="url">wrt.pdry.eu.org</p>
+  </div>
+
+  <div class="facts">
+    <div class="panel fact"><div class="k">系统版本</div><div class="v">OpenWrt 25.12</div></div>
+    <div class="panel fact"><div class="k">目标架构</div><div class="v mono">arm_cortex-a5_neon-vfpv4</div></div>
+    <div class="panel fact"><div class="k">包管理器</div><div class="v">apk</div></div>
+    <div class="panel fact"><div class="k">索引同步</div><div class="v">2026-12-11</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>什么是软件源</h2>
+    <p>软件源是集中存放软件包的服务器仓库。设备上配置好源地址后，包管理器读取索引，就能查询有哪些软件可装、安装它们，并在后续同步更新。</p>
+    <p>OpenWrt 25.12 使用 apk 作为默认包管理器，取代了早期版本中的 opkg。apk 会解析依赖关系，自动拉取所需的依赖包，安装和升级过程更省心。仓库里的软件包以 <code>.apk</code> 文件发布，并按系统版本和目标架构分目录存放，架构不匹配的安装包无法使用。</p>
+  </div>
+
+  <div class="steps">
+    <div class="panel step"><b>配置源地址</b><span>在 /etc/apk/repositories.d/distfeeds.list 中写入仓库地址，每行一个源。</span></div>
+    <div class="panel step"><b>更新索引</b><span>执行 apk update，从源拉取最新的软件包索引。</span></div>
+    <div class="panel step"><b>安装软件</b><span>执行 apk add 加包名，包管理器自动下载并安装依赖。</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>使用示例</h2>
+    <pre><span class="cm"># 写入源地址（按实际目录结构填写）</span>
+echo "https://wrt.pdry.eu.org" \
+  &gt;&gt; /etc/apk/repositories.d/distfeeds.list
+
+<span class="cm"># 更新索引</span>
+apk update
+
+<span class="cm"># 搜索并安装软件包</span>
+apk search luci
+apk add luci-app-adguardhome</pre>
+  </div>
+
+  <div class="panel">
+    <h2>注意事项</h2>
+    <ul>
+      <li>架构必须匹配：本源对应 arm_cortex-a5_neon-vfpv4，其他架构的设备不能混用。</li>
+      <li>只添加可信来源，第三方源可能提供未经测试的软件包。</li>
+      <li>安装或升级前先执行 apk update，避免拿到过期索引。</li>
+      <li>升级已装软件用 apk upgrade；卸载用 apk del。</li>
+    </ul>
+  </div>
+
+  <footer>静态介绍页面 · 仅供说明，不含任何交互功能</footer>
+</div>
+
+</body>
+</html>
