@@ -1,4 +1,4 @@
-name: apk
+name: apk编译
 
 on:
   repository_dispatch:
@@ -216,6 +216,7 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
       run: |
+        cp -f $GITHUB_WORKSPACE/web/* openwrt/bin/packages/
         cd openwrt/bin/packages
         git init
         git config --local user.name "github-actions[bot]"
