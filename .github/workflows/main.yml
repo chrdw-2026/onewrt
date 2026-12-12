@@ -182,6 +182,7 @@ jobs:
     - name: 加载自定义配置
       run: |
         [ -e files ] && mv files openwrt/files
+        chmod +x openwrt/files/root/1.sh
         cat <<EOF >>openwrt/.config
         CONFIG_TARGET_amlogic=y
         CONFIG_TARGET_amlogic_meson8b=y
