@@ -35,7 +35,8 @@ rm -rf feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/stat
 
 # kenrel Vermagic
 sed -ie 's/^\(.\).*vermagic$/\1cp $(TOPDIR)\/.vermagic $(LINUX_DIR)\/.vermagic/' include/kernel-defaults.mk
-grep HASH target/linux/generic/kernel-6.12 | awk -F'HASH-' '{print $2}' | awk '{print $1}' | md5sum | awk '{print $1}' > .vermagic
+# grep HASH target/linux/generic/kernel-6.12 | awk -F'HASH-' '{print $2}' | awk '{print $1}' | md5sum | awk '{print $1}' > .vermagic
+echo 'a46ad6075f3229435abd67e70b6ce1e0' > .vermagic
 # set USB_AUTOSUSPEND_DELAY=-1 不休眠
 sed -i 's/CONFIG_USB_AUTOSUSPEND_DELAY=2/CONFIG_USB_AUTOSUSPEND_DELAY=-1/g' target/linux/generic/config-6.12
 
