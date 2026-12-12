@@ -129,9 +129,9 @@ jobs:
       with:
         path: |
           openwrt/staging_dir
-        key: ${{ env.REPO_BRANCH }}-neon-toolchain-cache
+        key: ${{ env.REPO_BRANCH }}-toolchain-cache
         restore-keys: |
-          ${{ env.REPO_BRANCH }}-neon-toolchain-cache 
+          ${{ env.REPO_BRANCH }}-toolchain-cache 
             
     - name: patch修补
       run: |
@@ -271,13 +271,13 @@ jobs:
         rm -rf burn
         rm -rf burn2
         xz -9 --threads=0 --compress "$DISKIMG.one"
-        mv "$DISKIMG.one.xz" ${{ env.REPO_BRANCH }}-k6.12-${{env.tag}}-onecloud_sdcard.img.xz
+        mv "$DISKIMG.one.xz" ${{ env.REPO_BRANCH }}-k6.12-${{env.tag}}-a5-vfpv4-onecloud_sdcard.img.xz
         xz -9 --threads=0 --compress "$DISKIMG"
-        mv "$DISKIMG.xz" ${{ env.REPO_BRANCH }}-k6.12-${{env.tag}}-zqb_sdcard.img.xz        
+        mv "$DISKIMG.xz" ${{ env.REPO_BRANCH }}-k6.12-${{env.tag}}-a5-vfpv4-zqb_sdcard.img.xz        
         xz -9 --threads=0 --compress onecloud_burn.img
-        mv onecloud_burn.img.xz ${{ env.REPO_BRANCH }}-k6.12-${{env.tag}}-onecloud_burn.img.xz
+        mv onecloud_burn.img.xz ${{ env.REPO_BRANCH }}-k6.12-${{env.tag}}-a5-vfpv4-onecloud_burn.img.xz
         xz -9 --threads=0 --compress zqb_burn.img
-        mv zqb_burn.img.xz ${{ env.REPO_BRANCH }}-k6.12-${{env.tag}}-zqb_burn.img.xz        
+        mv zqb_burn.img.xz ${{ env.REPO_BRANCH }}-k6.12-${{env.tag}}-a5-vfpv4-zqb_burn.img.xz        
         rm -rf packages *.manifest sha256sums uboot.img README.md AmlImg
         echo "FIRMWARE=$PWD" >> $GITHUB_ENV
 
@@ -292,7 +292,7 @@ jobs:
         body: |
           ====================固件信息=======================
            源码：${{ env.REPO_URL }}
-           分支：${{ env.release_tag }}
+           分支：${{ env.release_tag }}-a5-vfpv4
            静态IP：${{ github.event.inputs.OP_IP }}
            DHCP状态：${{ github.event.inputs.ENABLE_DHCP }}
            插件：${{ github.event.inputs.CUSTOM_PLUGINS }}
