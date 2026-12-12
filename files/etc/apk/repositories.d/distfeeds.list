@@ -1,4 +1,4 @@
-https://wrt.pdry.eu.org/arm_cortex-a5_neon-vfpv4/base/packages.adb
-https://wrt.pdry.eu.org/arm_cortex-a5_neon-vfpv4/kmod/packages.adb
-https://wrt.pdry.eu.org/arm_cortex-a5_neon-vfpv4/luci/packages.adb
-https://wrt.pdry.eu.org/arm_cortex-a5_neon-vfpv4/packages/packages.adb
+https://mirrors.ustc.edu.cn/openwrt/releases/25.12.6/targets/at91/sama5/kmods/6.12.112-1-a46ad6075f3229435abd67e70b6ce1e0//packages.adb
+https://mirrors.ustc.edu.cn/openwrt/releases/25.12.6/packages/arm_cortex-a5_vfpv4/base/packages.adb
+https://mirrors.ustc.edu.cn/openwrt/releases/25.12.6/packages/arm_cortex-a5_vfpv4/luci/packages.adb
+https://mirrors.ustc.edu.cn/openwrt/releases/25.12.6/packages/arm_cortex-a5_vfpv4/packages/packages.adb
